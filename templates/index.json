@@ -30,14 +30,14 @@
         "slide-0": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/fall-vegetable-box.jpg",
-            "mobile_image": "shopify://shop_images/fall-vegetable-box.jpg",
+            "image": "shopify://shop_images/gold-tree-holiday-lights.jpg",
+            "mobile_image": "shopify://shop_images/gold-tree-holiday-lights.jpg",
             "apply_overlay": true,
             "content_position": "middleCenter",
             "subheading": "",
-            "title": "Shop our Fall Collection",
+            "title": "Shop our Holiday Collection",
             "button_1_text": "Click to Shop",
-            "button_1_link": "shopify://collections/autumn-collection",
+            "button_1_link": "shopify://collections/holiday-collection",
             "button_2_text": "",
             "button_2_link": ""
           }
@@ -110,6 +110,7 @@
       "blocks": {
         "8738e856-4507-48c9-a472-f7433ef14efe": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "holiday-collection",
             "image_alignment": "center center",

@@ -37,11 +37,12 @@
     "base_text_font_size": 14,
     "show_page_transition": false,
     "show_element_staggering": false,
+    "search_mode": "product",
     "native_reviews_enabled": true,
     "growave_reviews_enabled": false,
+    "review_drawer_modal_size": "medium",
     "native_wishlist_enabled": true,
     "growave_wishlist_enabled": false,
-    "search_mode": "product",
     "product_show_price_on_hover": false,
     "product_show_secondary_image": true,
     "product_info_alignment": "left",
@@ -121,7 +122,15 @@
         "settings": {
           "show_payment_methods": true,
           "show_country_selector": true,
-          "show_locale_selector": true
+          "show_locale_selector": true,
+          "show_support_block": true,
+          "support_heading": "Contact us",
+          "support_email": "",
+          "support_phone": "",
+          "business_address": "",
+          "contact_page_url": "",
+          "facebook_url": "",
+          "instagram_url": ""
         }
       },
       "popup": {
@@ -145,23 +154,16 @@
         "disabled": true,
         "settings": {}
       },
-      "5149645339031002760": {
-        "type": "shopify://apps/order-limits-minmaxify/blocks/app-embed-block/3acfba32-89f3-4377-ae20-cbb9abc48475",
-        "disabled": false,
-        "settings": {
-          "async": false
-        }
-      },
       "15683396631634586217": {
         "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
         "disabled": true,
         "settings": {
+          "greeting_message": "👋 Hi, message us with any questions. We're happy to help!",
           "button_color": "#202a36",
           "button_icon": "chat_bubble",
           "button_text": "chat_with_us",
           "button_horizontal_position": "bottom_right",
-          "button_vertical_position": "lowest",
-          "greeting_message": "👋 Hi, message us with any questions. We're happy to help!"
+          "button_vertical_position": "lowest"
         }
       },
       "9035537717662245677": {
