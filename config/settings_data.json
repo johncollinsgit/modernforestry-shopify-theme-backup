@@ -38,10 +38,10 @@
     "show_page_transition": false,
     "show_element_staggering": false,
     "search_mode": "product",
-    "native_reviews_enabled": true,
+    "native_reviews_enabled": false,
     "growave_reviews_enabled": false,
     "review_drawer_modal_size": "medium",
-    "native_wishlist_enabled": true,
+    "native_wishlist_enabled": false,
     "growave_wishlist_enabled": false,
     "product_show_price_on_hover": false,
     "product_show_secondary_image": true,
@@ -75,7 +75,7 @@
         "settings": {
           "enable_bar": true,
           "home_page_only": false,
-          "background": "#FFFFFF",
+          "background": "#ffffff",
           "text_color": "#343434",
           "content": "use code RETAILOVER75 and get free shipping on U.S. retail orders $75+ when the selected rate is $20 or less. Rates over $20 are not covered",
           "link": "/pages/frequently-asked-questions#retail-shipping"
