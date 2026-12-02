@@ -12,21 +12,6 @@
     "slideshow": {
       "type": "slideshow",
       "blocks": {
-        "sale-items": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/modern-forestry-sale-desktop.jpg",
-            "mobile_image": "shopify://shop_images/modern-forestry-sale-mobile.jpg",
-            "apply_overlay": false,
-            "content_position": "middleLeft",
-            "subheading": "Candles, bundles & more",
-            "title": "Shop the Sale",
-            "button_1_text": "Shop Sale",
-            "button_1_link": "shopify://collections/sale-items",
-            "button_2_text": "",
-            "button_2_link": ""
-          }
-        },
         "slide-0": {
           "type": "image",
           "settings": {
@@ -45,8 +30,8 @@
         "candle-cash-central": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/fall-leaves-changing.jpg",
-            "mobile_image": "shopify://shop_images/fall-leaves-changing.jpg",
+            "image": "shopify://shop_images/white-and-silver-christmas-ball-ornament.jpg",
+            "mobile_image": "shopify://shop_images/white-and-silver-christmas-ball-ornament.jpg",
             "apply_overlay": true,
             "content_position": "middleCenter",
             "subheading": "",
@@ -89,7 +74,6 @@
         }
       },
       "block_order": [
-        "sale-items",
         "slide-0",
         "candle-cash-central",
         "2cdfa0be-19fe-4c67-8eec-192f9be38d8c",
