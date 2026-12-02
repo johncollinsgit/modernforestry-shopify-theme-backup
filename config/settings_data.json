@@ -75,9 +75,9 @@
         "settings": {
           "enable_bar": true,
           "home_page_only": false,
-          "background": "#a1a1a1",
+          "background": "#FFFFFF",
           "text_color": "#343434",
-          "content": "RETAILOVER75: free shipping on U.S. retail orders $75+ when the selected rate is $20 or less. Rates over $20 are not covered. LOCALPICKUP: collect at our Easley studio.",
+          "content": "use code RETAILOVER75 and get free shipping on U.S. retail orders $75+ when the selected rate is $20 or less. Rates over $20 are not covered. LOCALPICKUP: to pick up at our Easley studio.",
           "link": "/pages/frequently-asked-questions#retail-shipping"
         }
       },
