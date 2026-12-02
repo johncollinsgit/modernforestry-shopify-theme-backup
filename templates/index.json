@@ -316,7 +316,7 @@
         "featured-collection-0": {
           "type": "collection",
           "settings": {
-            "collection": "candle-bundles",
+            "collection": "holiday-collection",
             "title": "",
             "grid_items_count": 8,
             "button_text": "View all products"
