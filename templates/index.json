@@ -42,21 +42,6 @@
             "button_2_link": ""
           }
         },
-        "2cdfa0be-19fe-4c67-8eec-192f9be38d8c": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/rustic-autumn-wreath_86f19a99-d2e5-4153-89be-e68bdb792307.jpg",
-            "mobile_image": "shopify://shop_images/rustic-autumn-wreath_86f19a99-d2e5-4153-89be-e68bdb792307.jpg",
-            "apply_overlay": true,
-            "content_position": "middleCenter",
-            "subheading": "",
-            "title": "Candle Club",
-            "button_1_text": "Join to get exclusive scents!",
-            "button_1_link": "shopify://products/modern-forestry-candle-club-16oz-subscription-with-gifts",
-            "button_2_text": "",
-            "button_2_link": ""
-          }
-        },
         "0376ddec-6474-48b4-ac08-2f11d7cf8a05": {
           "type": "image",
           "settings": {
@@ -76,7 +61,6 @@
       "block_order": [
         "slide-0",
         "candle-cash-central",
-        "2cdfa0be-19fe-4c67-8eec-192f9be38d8c",
         "0376ddec-6474-48b4-ac08-2f11d7cf8a05"
       ],
       "settings": {
