@@ -12,6 +12,21 @@
     "slideshow": {
       "type": "slideshow",
       "blocks": {
+        "sale-items": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/modern-forestry-sale-desktop.jpg",
+            "mobile_image": "shopify://shop_images/modern-forestry-sale-mobile.jpg",
+            "apply_overlay": false,
+            "content_position": "middleLeft",
+            "subheading": "Candles, bundles & more",
+            "title": "Shop the Sale",
+            "button_1_text": "Shop Sale",
+            "button_1_link": "shopify://collections/sale-items",
+            "button_2_text": "",
+            "button_2_link": ""
+          }
+        },
         "slide-0": {
           "type": "image",
           "settings": {
@@ -71,21 +86,6 @@
             "button_2_text": "",
             "button_2_link": ""
           }
-        },
-        "sale-items": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/modern-forestry-sale-desktop.jpg",
-            "mobile_image": "shopify://shop_images/modern-forestry-sale-mobile.jpg",
-            "apply_overlay": false,
-            "content_position": "middleLeft",
-            "subheading": "Candles, bundles & more",
-            "title": "Shop the Sale",
-            "button_1_text": "Shop Sale",
-            "button_1_link": "shopify://collections/sale-items",
-            "button_2_text": "",
-            "button_2_link": ""
-          }
         }
       },
       "block_order": [
@@ -108,14 +108,14 @@
     "collection-list": {
       "type": "collection-list",
       "blocks": {
-        "collection-2": {
+        "8738e856-4507-48c9-a472-f7433ef14efe": {
           "type": "collection",
           "settings": {
-            "collection": "autumn-collection",
+            "collection": "holiday-collection",
             "image_alignment": "center center",
             "content_position": "bottomLeft",
             "subheading": "",
-            "title": "Autumn Collection",
+            "title": "Holiday Collection",
             "button_text": "View products",
             "button_link": "",
             "apply_overlay": true
@@ -134,14 +134,14 @@
             "apply_overlay": true
           }
         },
-        "8738e856-4507-48c9-a472-f7433ef14efe": {
+        "collection-2": {
           "type": "collection",
           "settings": {
-            "collection": "holiday-collection",
+            "collection": "autumn-collection",
             "image_alignment": "center center",
             "content_position": "bottomLeft",
             "subheading": "",
-            "title": "Holiday Collection",
+            "title": "Autumn Collection",
             "button_text": "View products",
             "button_link": "",
             "apply_overlay": true
@@ -189,9 +189,9 @@
         }
       },
       "block_order": [
-        "collection-2",
-        "9207e4e5-b69a-4eab-933a-c227144095da",
         "8738e856-4507-48c9-a472-f7433ef14efe",
+        "9207e4e5-b69a-4eab-933a-c227144095da",
+        "collection-2",
         "5a4be0bc-7d7f-4816-b330-0cc428dabc0c",
         "collection-0",
         "collection-1"
@@ -307,7 +307,7 @@
         "subheading": "",
         "title": "Featured product",
         "show_headings_on_mobile": true,
-        "product": "new-autumn-no-9"
+        "product": "christmas-garland"
       }
     },
     "featured-collections": {
