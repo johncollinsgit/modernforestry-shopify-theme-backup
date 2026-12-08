@@ -28,11 +28,12 @@
         type="button"
         class="ForestryFloatingDrawer__tab"
         data-action="forestry-sitewide-reviews-toggle"
+        aria-label="{{ 'product.tabs.reviews' | t | escape }}"
+        title="{{ 'product.tabs.reviews' | t | escape }}"
         aria-expanded="false"
         aria-controls="forestry-sitewide-reviews-panel"
       >
-        <span>Reviews</span>
-        <span class="ForestryFloatingDrawer__count" data-forestry-sitewide-review-count>0</span>
+        {%- render 'icon', icon: 'rating-star', width: 18, height: 18 -%}
       </button>
 
       <div class="ForestryFloatingDrawer__scrim" data-action="forestry-sitewide-reviews-close" hidden></div>

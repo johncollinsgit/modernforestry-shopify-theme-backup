@@ -225,6 +225,27 @@ img {
   transition: transform 0.34s ease, opacity 0.34s ease, background-color 0.34s ease, box-shadow 0.34s ease, border-color 0.34s ease;
 }
 
+.ForestryFloatingDrawer--reviews {
+  align-self: flex-start;
+}
+
+.ForestryFloatingDrawer--reviews .ForestryFloatingDrawer__tab {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 0 14px 14px 0;
+  background-color: #40483f;
+  color: #fffaf3;
+}
+
+.ForestryFloatingDrawer--reviews .Icon--rating-star {
+  width: 18px;
+  height: 18px;
+}
+
 .ForestryFloatingDrawer__tab:hover,
 .ForestryFloatingDrawer__tab:focus-visible,
 .ForestryFloatingDrawer__tab[aria-expanded="true"] {
