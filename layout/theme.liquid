@@ -10,7 +10,10 @@
 
     {%- assign forestry_page_title = page_title -%}
     {%- assign forestry_title_language = request.locale.iso_code | split: '-' | first -%}
-    {%- if request.page_type == 'product' and forestry_title_language == 'en' and product.type == 'Soy Candles' and page_title == product.title and product.metafields.global.title_tag == blank -%}
+    {%- if request.page_type == 'page' and request.locale.iso_code == 'en' -%}
+      {%- assign forestry_page_title = page.metafields.global.title_tag.value | default: page.metafields.global.title_tag | default: page_title -%}
+      {%- assign forestry_page_description = page.metafields.global.description_tag.value | default: page.metafields.global.description_tag -%}
+    {%- elsif request.page_type == 'product' and forestry_title_language == 'en' and product.type == 'Soy Candles' and page_title == product.title and product.metafields.global.title_tag == blank -%}
       {%- assign forestry_title_lowercase = page_title | downcase -%}
       {%- unless forestry_title_lowercase contains 'candle' or forestry_title_lowercase contains 'wax melt' -%}
         {%- assign forestry_variant_titles = product.variants | map: 'title' | join: '|' | downcase -%}
@@ -21,7 +24,7 @@
       {%- endunless -%}
     {%- endif -%}
     <title>
-      {{ forestry_page_title | escape_once }}{% if current_tags %}{% assign meta_tags = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}
+      {{ forestry_page_title | escape_once }}{% if current_tags %}{% assign meta_tags = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif %}{% unless forestry_page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}
     </title>
 
     {%- assign forestry_meta_description = page_description | strip -%}
@@ -47,8 +50,10 @@
       {%- assign forestry_meta_description = collection.description | strip_html -%}
     {%- endif -%}
 
+    {%- assign forestry_meta_description = forestry_meta_description | strip_html | strip_newlines | replace: '  ', ' ' | truncate: 160 -%}
+    {%- assign forestry_meta_description = forestry_page_description | default: forestry_meta_description -%}
     {%- if forestry_meta_description != blank -%}
-      <meta name="description" content="{{ forestry_meta_description | strip_html | strip_newlines | replace: '  ', ' ' | truncate: 160 | escape }}">
+      <meta name="description" content="{{ forestry_meta_description | escape_once }}">
     {%- endif -%}
 
     <link rel="canonical" href="{{ canonical_url }}">
@@ -57,7 +62,7 @@
       <link rel="shortcut icon" href="{{ settings.favicon | img_url: '96x' }}" type="image/png">
     {%- endif -%}
 
-    {% render 'social-meta-tags' %}
+    {% render 'social-meta-tags', resolved_title: forestry_page_title, resolved_description: forestry_meta_description %}
     {% render 'css-variables' %}
 
     {% unless request.design_mode or request.page_type == 'captcha' %}{% include 'wlm-head' %}{% endunless %}
