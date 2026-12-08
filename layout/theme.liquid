@@ -8,8 +8,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0">
     <meta name="theme-color" content="{{ settings.accent_color }}">
 
+    {%- assign forestry_page_title = page_title -%}
+    {%- assign forestry_title_language = request.locale.iso_code | split: '-' | first -%}
+    {%- if request.page_type == 'product' and forestry_title_language == 'en' and product.type == 'Soy Candles' and page_title == product.title and product.metafields.global.title_tag == blank -%}
+      {%- assign forestry_title_lowercase = page_title | downcase -%}
+      {%- unless forestry_title_lowercase contains 'candle' or forestry_title_lowercase contains 'wax melt' -%}
+        {%- assign forestry_variant_titles = product.variants | map: 'title' | join: '|' | downcase -%}
+        {%- assign forestry_formats = forestry_variant_titles | split: '|' -%}
+        {%- if forestry_formats contains 'wax melt' and forestry_variant_titles contains ' wick' -%}
+          {%- assign forestry_page_title = page_title | append: ' Soy Candle or Wax Melt' -%}
+        {%- endif -%}
+      {%- endunless -%}
+    {%- endif -%}
     <title>
-      {{ page_title }}{% if current_tags %}{% assign meta_tags = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}
+      {{ forestry_page_title | escape_once }}{% if current_tags %}{% assign meta_tags = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}
     </title>
 
     {%- assign forestry_meta_description = page_description | strip -%}

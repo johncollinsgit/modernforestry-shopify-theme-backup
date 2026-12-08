@@ -19,7 +19,8 @@ Merchant listing guardrails:
     {%- if forestry_same_as_count > 0 -%}
       {%- assign forestry_same_as_entries = forestry_same_as_entries | append: ',' -%}
     {%- endif -%}
-    {%- assign forestry_same_as_entries = forestry_same_as_entries | append: forestry_social_value | json -%}
+    {%- assign forestry_social_json = forestry_social_value | json -%}
+    {%- assign forestry_same_as_entries = forestry_same_as_entries | append: forestry_social_json -%}
     {%- assign forestry_same_as_count = forestry_same_as_count | plus: 1 -%}
   {%- endif -%}
 {%- endfor -%}
@@ -63,7 +64,7 @@ Merchant listing guardrails:
 {%- if request.page_type == 'product' -%}
   {%- assign forestry_native_reviews_enabled = settings.native_reviews_enabled -%}
   {%- assign forestry_currency_code = cart.currency.iso_code | default: shop.currency -%}
-  {%- assign forestry_product_url = canonical_url -%}
+  {%- assign forestry_product_url = canonical_url | split: '?' | first -%}
   {%- if forestry_product_url == blank -%}
     {%- assign forestry_product_url = shop.url | append: '/products/' | append: product.handle -%}
   {%- endif -%}
@@ -90,17 +91,6 @@ Merchant listing guardrails:
   {%- assign forestry_review_highlights = product.metafields.forestry_reviews.review_highlights.value -%}
   {%- assign forestry_review_count = product.metafields.forestry_reviews.review_count.value | default: 0 | plus: 0 -%}
   {%- assign forestry_review_average = product.metafields.forestry_reviews.average_rating.value | default: 0 | plus: 0 -%}
-
-  {%- assign gtin_option = 'gtin' -%}
-  {%- if product.selected_or_first_available_variant.barcode != blank -%}
-    {%- assign is_barcode_available = true -%}
-    {%- assign gtin_string_length = product.selected_or_first_available_variant.barcode | size -%}
-
-    {%- if gtin_string_length == 8 or gtin_string_length == 12 or gtin_string_length == 13 or gtin_string_length == 14 -%}
-      {%- assign is_valid_gtin_length = true -%}
-      {%- assign gtin_option = gtin_option | append: gtin_string_length -%}
-    {%- endif -%}
-  {%- endif -%}
 
   {%- assign forestry_offer_condition = settings.merchant_offer_condition | default: 'new' -%}
   {%- assign forestry_offer_condition_url = 'https://schema.org/NewCondition' -%}
@@ -185,57 +175,71 @@ Merchant listing guardrails:
     {%- assign forestry_product_material = 'Soy wax' -%}
   {%- endif -%}
 
-  {%- assign forestry_additional_property_count = 0 -%}
-  {%- capture forestry_additional_property_microdata -%}
-    [
-      {%- if forestry_product_material != blank -%}
-        {
-          "@type": "PropertyValue",
-          "name": "Material",
-          "value": {{ forestry_product_material | json }}
-        }
-        {%- assign forestry_additional_property_count = forestry_additional_property_count | plus: 1 -%}
-      {%- endif -%}
-      {%- for option in product.options_with_values -%}
-        {%- assign option_value = product.selected_or_first_available_variant.options[forloop.index0] -%}
-        {%- if option_value != blank and option_value != 'Default Title' -%}
-          {%- if forestry_additional_property_count > 0 -%},{%- endif -%}
-          {
-            "@type": "PropertyValue",
-            "name": {{ option.name | json }},
-            "value": {{ option_value | json }}
-          }
-          {%- assign forestry_additional_property_count = forestry_additional_property_count | plus: 1 -%}
-        {%- endif -%}
-      {%- endfor -%}
-    ]
-  {%- endcapture -%}
+  {%- assign forestry_is_product_group = false -%}
+  {%- if product.variants.size > 1 -%}
+    {%- assign forestry_is_product_group = true -%}
+  {%- endif -%}
 
-  {%- capture product_offers_microdata -%}
-    [
-      {%- for variant in product.variants -%}
-        {%- assign forestry_variant_url = forestry_product_url -%}
-        {%- if product.variants.size > 1 -%}
-          {%- assign forestry_variant_url = forestry_product_url | append: '?variant=' | append: variant.id -%}
-        {%- endif -%}
+  {%- capture forestry_variants_microdata -%}
+    {%- for variant in product.variants -%}
+      {%- assign forestry_variant_url = forestry_product_url -%}
+      {%- if forestry_is_product_group -%}
+        {%- assign forestry_variant_url = forestry_product_url | append: '?variant=' | append: variant.id -%}
         {
-          "@type": "Offer",
-          "availability": {%- if variant.available -%}"https://schema.org/InStock"{%- else -%}"https://schema.org/OutOfStock"{%- endif -%},
-          "itemCondition": {{ forestry_offer_condition_url | json }},
-          "price": {{ variant.price | divided_by: 100.0 | json }},
-          "priceCurrency": {{ forestry_currency_code | json }},
-          {%- if variant.sku != blank -%}
-            "sku": {{ variant.sku | json }},
+          "@type": "Product",
+          "@id": {{ forestry_variant_url | append: '#product' | json }},
+          "url": {{ forestry_variant_url | json }},
+          "name": {{ product.title | append: ' – ' | append: variant.title | json }},
+          {%- assign forestry_variant_image = variant.featured_image | default: product.featured_image -%}
+          {%- if forestry_variant_image != blank -%}
+            "image": {{ forestry_variant_image | image_url: width: 2048 | prepend: 'https:' | json }},
           {%- endif -%}
-          "url": {{ forestry_variant_url | json }}{%- if forestry_can_emit_shipping_details -%},
-          "shippingDetails": {{ forestry_offer_shipping_details_microdata }}{%- endif -%}
+      {%- endif -%}
+      "productID": {{ variant.id | append: '' | json }},
+      {%- if variant.sku != blank -%}
+        "sku": {{ variant.sku | json }},
+      {%- endif -%}
+      {%- assign forestry_barcode_length = variant.barcode | size -%}
+      {%- if forestry_barcode_length == 8 or forestry_barcode_length == 12 or forestry_barcode_length == 13 or forestry_barcode_length == 14 -%}
+        {%- assign forestry_barcode_remainder = variant.barcode -%}
+        {%- for digit in (0..9) -%}
+          {%- assign forestry_barcode_remainder = forestry_barcode_remainder | remove: digit -%}
+        {%- endfor -%}
+        {%- if forestry_barcode_remainder == empty -%}
+          "gtin{{ forestry_barcode_length }}": {{ variant.barcode | json }},
+        {%- endif -%}
+      {%- endif -%}
+      {%- unless product.has_only_default_variant -%}
+        "additionalProperty": [
+          {%- for option in product.options_with_values -%}
+            {"@type":"PropertyValue","name":{{ option.name | json }},"value":{{ variant.options[forloop.index0] | json }}}
+            {%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ],
+        {%- for option in product.options_with_values -%}
+          {%- assign forestry_option_name = option.name | downcase -%}
+          {%- if forestry_option_name == 'size' or forestry_option_name == 'color' or forestry_option_name == 'material' or forestry_option_name == 'pattern' -%}
+            {{ forestry_option_name | json }}: {{ variant.options[forloop.index0] | json }},
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endunless -%}
+      "offers": {
+        "@type": "Offer",
+        "availability": {%- if variant.available -%}"https://schema.org/InStock"{%- else -%}"https://schema.org/OutOfStock"{%- endif -%},
+        "itemCondition": {{ forestry_offer_condition_url | json }},
+        "price": {{ variant.price | divided_by: 100.0 | json }},
+        "priceCurrency": {{ forestry_currency_code | json }},
+        "url": {{ forestry_variant_url | json }}{%- if forestry_can_emit_shipping_details -%},
+        "shippingDetails": {{ forestry_offer_shipping_details_microdata }}{%- endif -%}
+      }
+      {%- if forestry_is_product_group -%}
         }{%- unless forloop.last -%},{%- endunless -%}
-      {%- endfor -%}
-    ]
+      {%- endif -%}
+    {%- endfor -%}
   {%- endcapture -%}
 
   {%- capture main_entity_microdata -%}
-    "@type": "Product",
+    "@type": {% if forestry_is_product_group %}"ProductGroup"{% else %}"Product"{% endif %},
     "@id": {{ forestry_product_url | append: '#product' | json }},
     "mainEntityOfPage": {{ forestry_product_url | json }},
     "name": {{ product.title | json }},
@@ -248,23 +252,36 @@ Merchant listing guardrails:
     "category": {{ product.type | json }},
     {%- endif -%}
     "url": {{ forestry_product_url | json }},
-    {%- if product.selected_or_first_available_variant.sku != blank -%}
-    "sku": {{ product.selected_or_first_available_variant.sku | json }},
-    {%- endif -%}
-    {%- if is_barcode_available and is_valid_gtin_length -%}
-    "{{ gtin_option }}": {{ product.selected_or_first_available_variant.barcode | json }},
-    {%- elsif is_barcode_available -%}
-    "mpn": {{ product.selected_or_first_available_variant.barcode | json }},
-    {%- endif -%}
     {%- if forestry_product_images_count > 0 -%}
     "image": {{ forestry_product_images_microdata }},
     {%- elsif forestry_product_image_url != blank -%}
     "image": {{ forestry_product_image_url | json }},
     {%- endif -%}
-    {%- if forestry_additional_property_count > 0 -%}
-    "additionalProperty": {{ forestry_additional_property_microdata }},
-    {%- endif -%}
-    "offers": {{ product_offers_microdata }}{%- if forestry_native_reviews_enabled and forestry_review_count > 0 -%},
+    {%- assign forestry_option_names = product.options | join: '|' | downcase | split: '|' -%}
+    {%- unless forestry_product_material == blank or forestry_option_names contains 'material' -%}
+    "material": {{ forestry_product_material | json }},
+    {%- endunless -%}
+    {%- if forestry_is_product_group -%}
+      "productGroupID": {{ product.id | append: '' | json }},
+      "variesBy": [
+        {%- assign forestry_emitted_option = false -%}
+        {%- for option in product.options_with_values -%}
+          {%- if option.values.size > 1 -%}
+            {%- if forestry_emitted_option -%},{%- endif -%}
+            {%- assign forestry_option_name = option.name | downcase -%}
+            {%- if forestry_option_name == 'size' or forestry_option_name == 'color' or forestry_option_name == 'material' or forestry_option_name == 'pattern' -%}
+              {{ 'https://schema.org/' | append: forestry_option_name | json }}
+            {%- else -%}
+              {{ option.name | json }}
+            {%- endif -%}
+            {%- assign forestry_emitted_option = true -%}
+          {%- endif -%}
+        {%- endfor -%}
+      ],
+      "hasVariant": [{{ forestry_variants_microdata }}]
+    {%- else -%}
+      {{ forestry_variants_microdata }}
+    {%- endif -%}{%- if forestry_native_reviews_enabled and forestry_review_count > 0 -%},
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": {{ forestry_review_average | json }},
@@ -419,15 +436,33 @@ Merchant listing guardrails:
   </script>
 {% endif %}
 
+{%- assign forestry_organization_logo = shop.brand.square_logo | default: shop.brand.logo | default: settings.logo -%}
 {%- capture site_entity_microdata -%}
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "Store",
     "@id": "{{ shop.url }}#organization",
     "name": {{ shop.name | json }},
-    "url": {{ shop.url | json }}{%- if settings.logo != blank -%},
-    "logo": {{ settings.logo | img_url: '200x' | prepend: 'https:' | json }}{%- endif -%}{%- if shop.customer_email != blank -%},
-    "email": {{ shop.customer_email | json }}{%- endif -%}{%- if forestry_same_as_count > 0 -%},
+    "legalName": "Modern Forestry LLC",
+    "description": "Family-run candle studio in Easley, South Carolina, offering hand-poured soy candles and wax melts.",
+    "url": {{ shop.url | json }},
+    "telephone": "+1-864-735-7812",
+    "email": "info@theforestrystudio.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "406 Piedmont Rd, Suite 8",
+      "addressLocality": "Easley",
+      "addressRegion": "SC",
+      "postalCode": "29642",
+      "addressCountry": "US"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+      "opens": "09:00",
+      "closes": "12:00"
+    }{%- if forestry_organization_logo != blank -%},
+    "logo": {{ forestry_organization_logo | image_url: width: 512 | prepend: 'https:' | json }}{%- endif -%}{%- if forestry_same_as_count > 0 -%},
     "sameAs": [{{ forestry_same_as_entries }}]{%- endif -%}{%- if forestry_can_emit_return_policy -%},
     "hasMerchantReturnPolicy": {{ forestry_return_policy_microdata }}{%- endif %}
   }
@@ -440,6 +475,7 @@ Merchant listing guardrails:
     "@id": "{{ shop.url }}#website",
     "name": {{ shop.name | json }},
     "url": {{ shop.url | json }},
+    "publisher": { "@id": "{{ shop.url }}#organization" },
     "potentialAction": {
       "@type": "SearchAction",
       "target": {{ forestry_search_target | json }},
