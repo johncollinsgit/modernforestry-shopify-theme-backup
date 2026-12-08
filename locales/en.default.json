@@ -298,7 +298,7 @@
       "add_note": "Add Order Note",
       "edit_note": "Edit Order Note",
       "save_note": "Save",
-      "note_placeholder": "Request delayed shipping to arrive on a birthday, custom label, or a special handwritten note",
+      "note_placeholder": "Request a custom label or a special note",
       "free_shipping": "RETAILOVER75: $75+ U.S. retail orders qualify for free shipping only on rates of $20 or less. Rates over $20 are not covered. Choose a cheaper eligible rate at checkout if offered.",
       "free_shipping_remaining_html": "Spend {{remaining_amount}} more to reach the $75 minimum for RETAILOVER75. Free U.S. shipping applies only to rates of $20 or less; rates over $20 are not covered.",
       "shipping_and_taxes_notice": "Shipping & taxes calculated at checkout",
